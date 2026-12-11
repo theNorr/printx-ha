@@ -19,7 +19,7 @@ Requires a Print X on your home network, see
 
 | Add-on | Version | Architectures |
 |---|---|---|
-| [Print X Printer App](printx) | 0.2.0 | amd64, aarch64 |
+| [Print X Printer App](printx) | 0.2.1 | amd64, aarch64 |
 
 The add-on is built on your Home Assistant host at install time (a few minutes).
 

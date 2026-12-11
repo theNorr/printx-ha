@@ -1,5 +1,5 @@
 name: Print X Printer App
-version: "0.2.0"
+version: "0.2.1"
 slug: printx
 description: Use the Evebot Print X handheld printer as a normal network printer (IPP Everywhere / AirPrint / Mopria)
 url: https://github.com/theNorr/printx-ha
