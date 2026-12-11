@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+- The printer no longer beeps every 15 seconds while the web page is open: the status
+  check doesn't connect to the print port any more.
+
 ## 0.2.1
 - Fix the sidebar panel staying empty: the printer app forbids being shown in a frame,
   and its "304 Not Modified" answers broke the ingress proxy.
