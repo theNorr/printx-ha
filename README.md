@@ -1,26 +1,27 @@
 # printx-ha
 
-Home Assistant add-on that turns an **Evebot Print X** into a normal network printer for
-every device in your home (Windows, macOS, Linux, Android, iOS), running the
-[printx-printer-app](https://github.com/theNorr/printx-printer-app) inside Home Assistant.
+Home Assistant add-on repository for the **Evebot Print X**: runs the
+[printx-printer-app](https://github.com/theNorr/printx-printer-app) inside Home Assistant,
+so every device in your home can print to the Print X as a normal network printer
+(Windows, macOS, Linux, Android, iOS - IPP Everywhere / AirPrint / Mopria).
 
 Part of [**printx-liberated**](https://github.com/theNorr/printx-liberated) - start there
 for the overview.
 
-> **Status: planned.** The add-on will be added here once printx-printer-app publishes a
-> container image. Until then, see the
-> [Python bridge](https://github.com/theNorr/printx-liberated#quick-network-printer-bridge-python).
+[![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FtheNorr%2Fprintx-ha)
 
-## Planned
+Or *Settings > Add-ons > Add-on store > ⋮ > Repositories* and add
+`https://github.com/theNorr/printx-ha`. Then install **Print X Printer App**.
 
-* Add-on repository you can add to Home Assistant with one click
-* Settings for printer address and installed cartridge (black / tri-color)
-* Advertised via mDNS (host network), so phones and PCs find the printer automatically
-* Printer status in Home Assistant through the built-in
-  [IPP integration](https://www.home-assistant.io/integrations/ipp/)
+Requires a Print X on your home network, see
+[printx-firmware](https://github.com/theNorr/printx-firmware). Documentation:
+[printx/DOCS.md](printx/DOCS.md).
 
-Requires a Print X that is on your home network, see
-[printx-firmware](https://github.com/theNorr/printx-firmware).
+| Add-on | Version | Architectures |
+|---|---|---|
+| [Print X Printer App](printx) | 0.1.0 | amd64, aarch64 |
+
+The add-on is built on your Home Assistant host at install time (a few minutes).
 
 ## License
 

@@ -1,0 +1,6 @@
+build_from:
+  amd64: ghcr.io/home-assistant/amd64-base-debian:bookworm
+  aarch64: ghcr.io/home-assistant/aarch64-base-debian:bookworm
+args:
+  # printx-printer-app commit to build
+  PRINTX_APP_REF: e7b38d081b09e086e7b1e86fd59cb4cd43086452
