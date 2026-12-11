@@ -2,14 +2,5 @@ configuration:
   printer_host:
     name: Print X address
     description: IP address of the Print X on your network (after printx-firmware), or 192.168.4.1 if Home Assistant is on the printer's own Wi-Fi.
-  cartridge:
-    name: Cartridge
-    description: Which cartridge is installed. The printer can't report it.
-  margins:
-    name: Page margins
-    description: "trim: crop white margins so empty paper costs no sweeps. keep: print the page as it is."
-  size:
-    name: Size
-    description: "actual: keep the real size when it fits the 180 mm sweep. fit: always use the full width."
   log_level:
     name: Log level

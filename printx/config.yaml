@@ -1,5 +1,5 @@
 name: Print X Printer App
-version: "0.1.0"
+version: "0.2.0"
 slug: printx
 description: Use the Evebot Print X handheld printer as a normal network printer (IPP Everywhere / AirPrint / Mopria)
 url: https://github.com/theNorr/printx-ha
@@ -10,20 +10,17 @@ init: false
 startup: services
 boot: auto
 host_network: true
-webui: "http://[HOST]:[PORT:8631]/"
+ingress: true
+ingress_port: 8632
+panel_icon: mdi:printer
+panel_title: Print X
 ports:
   8631/tcp: 8631
 ports_description:
-  8631/tcp: IPP printer and web interface (fixed, host network)
+  8631/tcp: IPP printer (fixed, host network)
 options:
   printer_host: "192.168.4.1"
-  cartridge: black
-  margins: trim
-  size: actual
   log_level: info
 schema:
   printer_host: str
-  cartridge: list(black|color)
-  margins: list(trim|keep)
-  size: list(actual|fit)
   log_level: list(error|warn|info|debug)

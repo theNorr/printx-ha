@@ -12,15 +12,20 @@ address (DHCP reservation) in your router.
 
 ## Configuration
 
-| Option | |
-|---|---|
-| **Print X address** | The printer's IP address, e.g. `192.168.1.55` |
-| **Cartridge** | `black` or `color` - which cartridge is installed |
-| **Page margins** | `trim` (default) crops white margins, `keep` prints the page as is |
-| **Size** | `actual` (default) keeps the real size if it fits 180 mm, `fit` always uses the full width |
+The only option is **Print X address**: the printer's IP address, e.g. `192.168.1.55`.
+Restart the add-on after changing it.
 
-Restart the add-on after changing options. *Open Web UI* shows the printer application's
-own pages: queue, jobs, log, and *Security*, where you should set a password.
+Everything else is in the **Print X** panel in the sidebar (or *Open Web UI*): the job being
+printed with its sweep progress and a cancel button, recent jobs, and the printer settings:
+
+| Setting | |
+|---|---|
+| **Cartridge** | Black or tri-color - which cartridge is installed. Phones and PCs only offer colour when tri-color is set |
+| **Page margins** | Trim (default) crops white margins, Keep prints the page as is |
+| **Size** | Actual (default) keeps the real size if it fits 180 mm, Full width always uses 180 mm |
+
+The panel uses your Home Assistant login. The same page on `http://<home-assistant>:8631/`
+is read-only for other devices.
 
 ## Printing
 

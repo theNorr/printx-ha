@@ -11,12 +11,9 @@ NAME="Print X"
 opt() { jq -r --arg k "$1" --arg d "$2" '.[$k] // $d' "${OPTS}" 2>/dev/null || echo "$2"; }
 
 HOST="$(opt printer_host 192.168.4.1)"
-CARTRIDGE="$(opt cartridge black)"
-MARGINS="$(opt margins trim)"
-SIZE="$(opt size actual)"
 LOGLEVEL="$(opt log_level info)"
 
-echo "[printx] printer ${HOST}, ${CARTRIDGE} cartridge, margins ${MARGINS}, size ${SIZE}"
+echo "[printx] printer ${HOST}"
 
 if [ -z "${NO_AVAHI:-}" ]; then
   mkdir -p /run/dbus /run/avahi-daemon
@@ -24,6 +21,9 @@ if [ -z "${NO_AVAHI:-}" ]; then
   dbus-daemon --system --fork || echo "[printx] warning: dbus failed to start"
   avahi-daemon --daemonize --no-chroot || echo "[printx] warning: avahi failed to start (no auto-discovery)"
 fi
+
+# ingress proxy (port 8632, Supervisor only)
+nginx -c "${NGINX_CONF:-/etc/printx-nginx.conf}" || echo "[printx] warning: nginx failed (no sidebar panel)"
 
 mkdir -p "${DATA}/spool"
 export PRINTX_STATE_DIR="${DATA}" PRINTX_HOSTS="${HOST}"
@@ -46,10 +46,8 @@ if ! "${APP}" printers 2>/dev/null | grep -qx "${NAME}"; then
 else
   "${APP}" modify -d "${NAME}" -v "printx://${HOST}"
 fi
-"${APP}" modify -d "${NAME}" -o printx-cartridge="${CARTRIDGE}" \
-  -o printx-margins="${MARGINS}" -o printx-size="${SIZE}"
 "${APP}" default -d "${NAME}" >/dev/null 2>&1 || true
 
-echo "[printx] ready: ipp://<home-assistant>:8631/ipp/print/Print_X"
+echo "[printx] ready: open 'Print X' in the sidebar; printers use ipp://<home-assistant>:8631/ipp/print/Print_X"
 trap 'kill -TERM ${PID}; wait ${PID}' TERM INT
 wait "${PID}"
